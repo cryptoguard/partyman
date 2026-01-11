@@ -263,9 +263,9 @@ _find_particl_directory() {
 
 
 _check_partyman_updates() {
-    GITHUB_PARTYMAN_VERSION=$( "$curl_cmd" -i https://raw.githubusercontent.com/dasource/partyman/master/VERSION 2>/dev/null | head -n 1 | cut -d$' ' -f2 )
+    GITHUB_PARTYMAN_VERSION=$( "$curl_cmd" -i https://raw.githubusercontent.com/cryptoguard/partyman/master/VERSION 2>/dev/null | head -n 1 | cut -d$' ' -f2 )
     if [ "$GITHUB_PARTYMAN_VERSION" == 200 ]; then # check to make sure github is returning the data
-        GITHUB_PARTYMAN_VERSION=$( $curl_cmd https://raw.githubusercontent.com/dasource/partyman/master/VERSION 2>/dev/null )
+        GITHUB_PARTYMAN_VERSION=$( $curl_cmd https://raw.githubusercontent.com/cryptoguard/partyman/master/VERSION 2>/dev/null )
         if [ -n "$GITHUB_PARTYMAN_VERSION" ] && [ "$PARTYMAN_VERSION" != "$GITHUB_PARTYMAN_VERSION" ]; then
             echo -e "\n"
             echo -e "${C_RED}${0##*/} ${messages["requires_updating"]} $C_GREEN$GITHUB_PARTYMAN_VERSION$C_RED\n${messages["requires_sync"]}$C_NORM\n"
@@ -1140,7 +1140,7 @@ stakingnode_proposallist(){
             die "\n - no wallet exists, please type 'partyman stakingnode init' ${messages["exiting"]}"
         fi
 
-        #PROPOSAL_DOWNLOAD_URL="https://raw.githubusercontent.com/dasource/partyman/master/votingproposals/testnet/metadata.txt"
+        #PROPOSAL_DOWNLOAD_URL="https://raw.githubusercontent.com/cryptoguard/partyman/master/votingproposals/testnet/metadata.txt"
         #echo
 
         #pending " --> ${messages["proposal_get_active"]}"
