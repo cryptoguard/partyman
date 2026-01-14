@@ -296,14 +296,14 @@ _get_platform_info() {
             BITS=32
             ARM=1
             BIGARM=$(grep -Ec "(BCM2709|Freescale i\\.MX6)" /proc/cpuinfo)
-            ARCH='arm-linux-gnueabihf'
+            ARCH='nousb-arm-linux-gnueabihf'
             QRCODE_ARCH='arm'
             ;;
         aarch64)
             BITS=64
             ARM=1
             BIGARM=$(grep -Ec "(BCM2709|Freescale i\\.MX6)" /proc/cpuinfo)
-            ARCH='aarch64-linux-gnu'
+            ARCH='nousb-aarch64-linux-gnu'
             QRCODE_ARCH='arm'
             ;;
         *)
@@ -341,8 +341,12 @@ _get_versions() {
         die "\n${messages["err_could_not_get_version"]} $DOWNLOAD_PAGE -- ${messages["exiting"]}"
     fi
 
-    DOWNLOAD_URL="https://github.com/particl/particl-core/releases/download/v${LATEST_VERSION}/particl-${LATEST_VERSION}-${ARCH}.tar.gz"
-    DOWNLOAD_FILE="particl-${LATEST_VERSION}-${ARCH}.tar.gz"
+    if [ "$QRCODE_ARCH" = "arm" ]; then
+        DOWNLOAD_FILE="particl-${LATEST_VERSION}_${ARCH}.tar.gz"
+    else
+        DOWNLOAD_FILE="particl-${LATEST_VERSION}-${ARCH}.tar.gz"
+    fi
+    DOWNLOAD_URL="https://github.com/particl/particl-core/releases/download/v${LATEST_VERSION}/${DOWNLOAD_FILE}"
 
 }
 
